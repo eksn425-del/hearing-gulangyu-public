@@ -1,46 +1,29 @@
-# Hearing Gulangyu | 听见鼓浪屿
+# Hearing Gulangyu · 听见鼓浪屿
 
-**Accessible wayfinding prototype for Gulangyu, a historic island in Xiamen, China.**
+On Gulangyu, an island in Xiamen, a short walk can include a steep climb or a stretch of slippery paving. We built a guide that lets a visitor weigh those obstacles against the length of a detour.
 
-![Gulangyu site map](assets/figures/gulangyu_map.jpg)
+I led the team, developed the app prototype and Python routing service, and built the Unity scene for testing routes.
 
-Two routes can look similar on a map and feel very different on the ground. Hearing Gulangyu explores how slope, paving, and a visitor's mobility needs can inform both route choice and the guidance given along the way.
+[Worked route example](docs/route_example.md) · [Obstacle sensing](code_samples/unity/DigitalCane.cs) · [Voice and photo interactions](docs/VOICE_PHOTO_INTERACTION.md)
 
-**My contribution:** I led the team project and developed the app prototype and backend routing service. I also built the Unity simulation used to compare route behavior.
+## Route comparison
 
-[Site map](assets/figures/gulangyu_map.jpg) · [Guide design](docs/AI_PRODUCT_FLOW_DIAGRAM.md) · [Python routing sample](code_samples/backend/graph_engine.py) · [Unity sensing sample](code_samples/unity/DigitalCane.cs)
+In **10 paired Unity simulations**, the route weighted for slope and surface conditions added about **80 m** and **41 seconds**. The share of simulated agents exposed to a modeled hazard fell from **41.0% to 13.5%**.
 
-```mermaid
-flowchart TD
-    S["Site inputs: map nodes, slope, surface"] --> R["Python route scoring"]
-    Q["Visitor question and location"] --> G["Guide interaction design"]
-    R --> G
-    R --> U["Unity route following and obstacle sensing"]
-```
+![Unity results for two routes. The weighted route had lower hazard exposure, a longer path and a longer completion time.](assets/figures/paper_ab_summary.png)
 
-## From a map to a route
+For someone who tires easily, the extra distance could matter as much as the paving. I would show both options with the difference in walking time and a short explanation of the detour.
 
-The routing prototype represents paths and building entrances as nodes and edges. Its Python sample uses NetworkX to compare paths and applies explicit weights for distance, slope, and modeled surface friction. Changing the profile changes how those factors are weighted.
+## How the prototype works
 
-The guide design uses the visitor's location and nearby heritage points to explain where to go. The route engine supplies the path options. [Voice and photo interaction notes](docs/VOICE_PHOTO_INTERACTION.md) show how a question can be matched to a place before the guide responds.
+1. **Score each path segment.** The [Python routing service](code_samples/backend/graph_engine.py) combines distance, squared slope and surface friction. Each mobility profile gives those factors different weights.
+2. **Follow the route.** A [Unity component](code_samples/unity/RouteFollower.cs) moves a simulated walker between waypoints. A [virtual cane](code_samples/unity/DigitalCane.cs) uses raycasts to detect obstacles and trigger audio cues.
+3. **Explain the next turn.** The [guide design](docs/VOICE_PHOTO_INTERACTION.md) uses the visitor’s location to resolve a question like “Is this road steep?” If several streets match, it asks which one the visitor means.
 
-## How the team evaluated the prototype
+[Study maps](assets/figures/gulangyu_map.jpg) · [Visitor needs in Chinese](docs/USER_RESEARCH_SUMMARY_CN.md) · [Evaluation notes](docs/ROUTING_AND_VALIDATION_METRICS.md)
 
-In Unity, simulated agents followed routes and recorded modeled hazard events. The [route-following sample](code_samples/unity/RouteFollower.cs) shows how the scene handles waypoints; the digital-cane sample shows how ray casts detect tagged obstacles and trigger audio cues. The evaluation compared distance and completion time alongside simulated hazard exposure, so changes in modeled exposure could be read alongside changes in travel effort.
-
-Ten paired Unity simulation runs compared the two route profiles:
-
-| Route profile | Modeled hazard events | Route length | Completion time |
-| --- | --- | --- | --- |
-| Shortest path | 41.0% | baseline | baseline |
-| Safety-weighted | 13.5% | +80 m | +41 s |
-
-![Modeled hazard events by route profile](assets/figures/paper_ab_hazard_ratio.png)
-
-[Evaluation definitions](docs/ROUTING_AND_VALIDATION_METRICS.md) · [User needs and scenarios (Chinese)](docs/USER_RESEARCH_SUMMARY_CN.md)
-
-This repository contains selected code excerpts and design notes for review. The full application, site database, and complete Unity scene are outside this release.
+The [code samples](code_samples/) cover routing and sensing. Running the full walk requires the site database and Unity scene.
 
 ## 中文简介
 
-“听见鼓浪屿”从一个具体问题开始：同样去一处老建筑，最短的路线是不是最适合这个人？我们把坡度、路面和不同出行需求放进路径模型，再在 Unity 中查看模拟路线的行进和障碍感知。我负责推进这个团队项目，开发导览原型和后端路径服务，并搭建了用于路线比较的 Unity 场景。
+在鼓浪屿，多走一段路能避开哪些坡道和湿滑路面？我带队开发了导览原型，负责应用、后端路径计算和 Unity 模拟。我们把绕行距离、耗时和模拟风险暴露放在一起比较，方便不同出行需求的人判断这段绕行是否值得。

@@ -11,7 +11,7 @@
 | Difficulty score | Composite route burden indicator |
 | Strategy | Safer route or shortest route |
 
-## AI Interaction Metrics
+## Proposed guide evaluation
 
 | Metric | Meaning |
 | --- | --- |
@@ -27,25 +27,10 @@
 | --- | --- |
 | Route completion time | Time required for simulated agents to complete the route |
 | Hazard exposure count | Number of contacts or exposures to risk zones |
-| Hazard exposure ratio | Risk exposure normalized by route length or time |
+| Hazard exposure ratio | Share of simulated agents exposed to a modeled hazard in the paired comparison |
 | Digital cane detection | Whether ray-based sensing detects obstacles |
 | A/B route comparison | Difference between baseline route and safer route |
 
-## Product Interpretation
+## Interpreting the paired comparison
 
-The strongest project claim is not that the app is perfect. The stronger claim is:
-
-```text
-I connected AI interaction with route algorithms and digital-twin validation, then used metrics to evaluate whether the experience became safer or more context-aware.
-```
-
-## Next Metrics Upgrade
-
-Future versions can add:
-
-- live user task completion rate
-- misunderstood voice command categories
-- AI answer relevance rating
-- route rerouting frequency
-- photo-question success rate
-- user trust and comfort survey
+The [three panels](../assets/figures/paper_ab_summary.png) compare exposure, distance and completion time. The hazard exposure values differ by 27.5 percentage points. The weighted route adds about 80 metres and 41 seconds. These are simulated walks. Evaluating walking comfort would require feedback from visitors.

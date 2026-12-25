@@ -95,7 +95,3 @@ The designer can adjust:
 - heritage point descriptions
 - voice correction fallback logic
 - Unity hazard-zone setup
-
-## Product Claim
-
-This project is an AI-assisted spatial experience product. It combines AI API interaction with route algorithms and site context to improve accessibility and guide quality for a real heritage environment.

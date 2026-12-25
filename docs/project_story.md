@@ -25,13 +25,8 @@ The routing model considers multiple user profiles:
 
 Each profile changes how slope, surface friction, and distance affect route choice.
 
-## Outcome
+## What the comparison revealed
 
-The completed project demonstrates a workflow for building a spatial product around heritage navigation:
+The route with lower modeled hazard exposure took longer. That trade-off led to a design question. How can the guide explain the detour before a visitor commits to it?
 
-- collect and structure spatial route information
-- model route weights
-- simulate hazards and route following
-- test user-profile behavior
-- package results as a design and technology case study
-
+[Compare the walks](../README.md#route-comparison) · [Explore two scenarios](visitor_scenarios.md)

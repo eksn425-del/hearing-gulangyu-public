@@ -63,7 +63,3 @@ When the AI is uncertain, the product should not guess. It should:
 - offer a safer route option
 - tell the user when a photo or location is needed
 - fall back to map-based route logic
-
-## Product Interpretation
-
-The AI value is not only language generation. The value is the integration of AI interaction, local map context, accessibility logic, and route-risk algorithms.
